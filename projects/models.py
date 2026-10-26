@@ -1,0 +1,29 @@
+from django.conf import settings
+from django.db import models
+
+
+class Skill(models.Model):
+    name = models.CharField(max_length=124)
+
+    def __str__(self):
+        return self.name
+
+
+class Project(models.Model):
+    STATUS_CHOICES = [("open", "Open"), ("closed", "Closed")]
+
+    name = models.CharField("Название проекта", max_length=200)
+    description = models.TextField("Описание проекта", blank=True)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="owned_projects"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    github_url = models.URLField("Ссылка на GitHub", blank=True)
+    status = models.CharField("Статус", max_length=6, choices=STATUS_CHOICES)
+    participants = models.ManyToManyField(
+        settings.AUTH_USER_MODEL, related_name="participated_projects", blank=True
+    )
+    skills = models.ManyToManyField(Skill, related_name="projects", blank=True)
+
+    def __str__(self):
+        return self.name

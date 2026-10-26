@@ -1,0 +1,232 @@
+[
+{
+  "model": "users.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$PjHRMl8U3XDjccVtpJpjga$bVz5bdm4n2mBwhhdvqFtbJsPG097qoSSc5m5o3JYLNg=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "maria@yandex.ru",
+    "name": "Мария",
+    "surname": "Иванова",
+    "avatar": "avatars/avatar_0cc7aaad-8601-4d69-8714-84247f717f89.png",
+    "phone": "+79161234567",
+    "github_url": "https://github.com/maria",
+    "about": "Python-разработчица, люблю Django.",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$9cesvvNtPs8K8pSMfjgMut$X8PTt/4n4zZyjRoC+pgxhmkLWZANmD0cR5+cWztE/0g=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "ivan@yandex.ru",
+    "name": "Иван",
+    "surname": "Петров",
+    "avatar": "avatars/avatar_d1b610d1-cc69-4367-95f5-1f39029f5738.png",
+    "phone": "+79162345678",
+    "github_url": "https://github.com/ivan",
+    "about": "Фронтенд-разработчик.",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$H8kQ2DP09NvSThWhtnf01N$mC6eLWsd6QcBA4hIMAmb5wnuucIfkC2fG4vfAajRsKY=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "anna@yandex.ru",
+    "name": "Анна",
+    "surname": "Смирнова",
+    "avatar": "avatars/avatar_539812f4-3dab-4ce2-9d2d-51017bde61e5.png",
+    "phone": "+79163456789",
+    "github_url": "https://github.com/anna",
+    "about": "UI/UX дизайнер.",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$GFsEUD85JofGOifU7gzhHb$xyia5H1wLRWEnQ0nYLiBwERkI8qLyli+ZbuKMaGTQhU=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "dmitry@yandex.ru",
+    "name": "Дмитрий",
+    "surname": "Козлов",
+    "avatar": "avatars/avatar_1ac72f95-56ed-454d-a103-16807c4d2eff.png",
+    "phone": "+79164567890",
+    "github_url": "https://github.com/dmitry",
+    "about": "DevOps-инженер.",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$ewemXeSDveCNQET7VHtIrJ$bopTPoIk5l0Vm5ewzAhUyBctkJKvnTouJKdTCCXRsn8=",
+    "last_login": null,
+    "is_superuser": true,
+    "email": "admin@yandex.ru",
+    "name": "Админ",
+    "surname": "Админов",
+    "avatar": "avatars/avatar_58758d12-f383-4c73-b76c-36c55071b0b9.png",
+    "phone": "+79165678901",
+    "github_url": "",
+    "about": "",
+    "is_active": true,
+    "is_staff": true,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 1,
+  "fields": {
+    "name": "Python"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 2,
+  "fields": {
+    "name": "Django"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 3,
+  "fields": {
+    "name": "PostgreSQL"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 4,
+  "fields": {
+    "name": "JavaScript"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 5,
+  "fields": {
+    "name": "React"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 6,
+  "fields": {
+    "name": "Figma"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 7,
+  "fields": {
+    "name": "Docker"
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 1,
+  "fields": {
+    "name": "Трекер привычек",
+    "description": "Веб-приложение для отслеживания полезных привычек и ежедневных целей.",
+    "owner": 1,
+    "created_at": "2026-10-26T15:09:15.450Z",
+    "github_url": "https://github.com/maria/habit-tracker",
+    "status": "open",
+    "participants": [
+      1,
+      2
+    ],
+    "skills": [
+      2,
+      3,
+      1
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 2,
+  "fields": {
+    "name": "Погодный дашборд",
+    "description": "Красивый дашборд с прогнозом погоды на основе открытых API.",
+    "owner": 2,
+    "created_at": "2026-10-26T15:09:15.464Z",
+    "github_url": "https://github.com/ivan/weather",
+    "status": "open",
+    "participants": [
+      2,
+      3
+    ],
+    "skills": [
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 3,
+  "fields": {
+    "name": "Дизайн-система для стартапов",
+    "description": "Набор компонентов и гайдлайнов для быстрого старта продукта.",
+    "owner": 3,
+    "created_at": "2026-10-26T15:09:15.473Z",
+    "github_url": "",
+    "status": "open",
+    "participants": [
+      1,
+      2,
+      3
+    ],
+    "skills": [
+      6
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 4,
+  "fields": {
+    "name": "CI/CD шаблоны",
+    "description": "Готовые конфигурации для автоматической сборки и деплоя pet-проектов.",
+    "owner": 4,
+    "created_at": "2026-10-26T15:09:15.484Z",
+    "github_url": "https://github.com/dmitry/cicd",
+    "status": "open",
+    "participants": [
+      1,
+      4
+    ],
+    "skills": [
+      7,
+      1
+    ]
+  }
+}
+]
