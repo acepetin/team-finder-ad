@@ -1,10 +1,19 @@
 from django import forms
-from django.contrib.auth import authenticate
+from django.contrib.auth import authenticate, get_user_model
+from django.contrib.auth.forms import AdminUserCreationForm, UserChangeForm
 from django.contrib.auth.password_validation import validate_password
 from django.db.models import Q
 
-from .models import User
 from .validators import normalize_phone, validate_github_url
+
+User = get_user_model()
+
+
+class GithubUrlMixin:
+    def clean_github_url(self):
+        github_url = self.cleaned_data["github_url"]
+        validate_github_url(github_url)
+        return github_url
 
 
 class RegisterForm(forms.ModelForm):
@@ -47,7 +56,7 @@ class LoginForm(forms.Form):
         return cleaned_data
 
 
-class EditProfileForm(forms.ModelForm):
+class EditProfileForm(GithubUrlMixin, forms.ModelForm):
     class Meta:
         model = User
         fields = ("name", "surname", "avatar", "about", "phone", "github_url")
@@ -60,7 +69,14 @@ class EditProfileForm(forms.ModelForm):
             raise forms.ValidationError("Этот номер телефона уже используется")
         return phone
 
-    def clean_github_url(self):
-        github_url = self.cleaned_data["github_url"]
-        validate_github_url(github_url)
-        return github_url
+
+class UserCreationAdminForm(AdminUserCreationForm):
+    class Meta:
+        model = User
+        fields = ("email", "name", "surname")
+
+
+class UserChangeAdminForm(UserChangeForm):
+    class Meta:
+        model = User
+        fields = "__all__"

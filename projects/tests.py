@@ -1,12 +1,13 @@
 import shutil
 import tempfile
 
+from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from users.models import User
-
 from .models import Project, Skill
+
+User = get_user_model()
 
 TEMP_MEDIA_ROOT = tempfile.mkdtemp()
 

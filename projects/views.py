@@ -1,13 +1,21 @@
 import json
+from http import HTTPStatus
 from urllib.parse import urlencode
 
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST
+
+from team_finder.constants import (
+    PROJECT_STATUS_CLOSED,
+    PROJECT_STATUS_OPEN,
+    PROJECTS_PER_PAGE,
+    SKILL_SUGGESTIONS_LIMIT,
+)
+from team_finder.service import paginate
 
 from .forms import ProjectForm
 from .models import Project, Skill
@@ -23,7 +31,7 @@ def project_list(request):
     if active_skill:
         projects = projects.filter(skills__name=active_skill)
 
-    page_obj = Paginator(projects, 12).get_page(request.GET.get("page"))
+    page_obj = paginate(request, projects, PROJECTS_PER_PAGE)
     context = {
         "projects": projects,
         "all_skills": Skill.objects.order_by("name").values_list("name", flat=True),
@@ -67,38 +75,36 @@ def edit_project(request, project_id):
 @require_POST
 def complete_project(request, project_id):
     project = get_object_or_404(Project, pk=project_id)
-    if project.owner != request.user or project.status != "open":
-        return JsonResponse({"status": "error"}, status=403)
-    project.status = "closed"
+    if project.owner != request.user or project.status != PROJECT_STATUS_OPEN:
+        return JsonResponse({"status": "error"}, status=HTTPStatus.FORBIDDEN)
+    project.status = PROJECT_STATUS_CLOSED
     project.save()
-    return JsonResponse({"status": "ok", "project_status": "closed"})
+    return JsonResponse({"status": "ok", "project_status": project.status})
 
 
 @require_POST
 def toggle_participate(request, project_id):
     if not request.user.is_authenticated:
-        return JsonResponse({"status": "error"}, status=403)
+        return JsonResponse({"status": "error"}, status=HTTPStatus.FORBIDDEN)
     project = get_object_or_404(Project, pk=project_id)
-    if project.participants.filter(pk=request.user.pk).exists():
+    if is_participant := project.participants.filter(pk=request.user.pk).exists():
         project.participants.remove(request.user)
-        participant = False
     else:
         project.participants.add(request.user)
-        participant = True
-    return JsonResponse({"status": "ok", "participant": participant})
+    return JsonResponse({"status": "ok", "participant": not is_participant})
 
 
 def skills_autocomplete(request):
     query = request.GET.get("q", "")
     skills = Skill.objects.filter(name__istartswith=query).order_by("name").values("id", "name")
-    return JsonResponse(list(skills[:10]), safe=False)
+    return JsonResponse(list(skills[:SKILL_SUGGESTIONS_LIMIT]), safe=False)
 
 
 @require_POST
 def add_skill(request, project_id):
     project = get_object_or_404(Project, pk=project_id)
     if project.owner != request.user:
-        return JsonResponse({"status": "error"}, status=403)
+        return JsonResponse({"status": "error"}, status=HTTPStatus.FORBIDDEN)
 
     data = json.loads(request.body)
     if data.get("skill_id"):
@@ -107,7 +113,7 @@ def add_skill(request, project_id):
     elif data.get("name"):
         skill, created = Skill.objects.get_or_create(name=data["name"].strip())
     else:
-        return JsonResponse({"status": "error"}, status=400)
+        return JsonResponse({"status": "error"}, status=HTTPStatus.BAD_REQUEST)
 
     added = not project.skills.filter(pk=skill.pk).exists()
     project.skills.add(skill)
@@ -126,9 +132,9 @@ def add_skill(request, project_id):
 def remove_skill(request, project_id, skill_id):
     project = get_object_or_404(Project, pk=project_id)
     if project.owner != request.user:
-        return JsonResponse({"status": "error"}, status=403)
+        return JsonResponse({"status": "error"}, status=HTTPStatus.FORBIDDEN)
     skill = get_object_or_404(Skill, pk=skill_id)
     if not project.skills.filter(pk=skill.pk).exists():
-        return JsonResponse({"status": "error"}, status=400)
+        return JsonResponse({"status": "error"}, status=HTTPStatus.BAD_REQUEST)
     project.skills.remove(skill)
     return JsonResponse({"status": "ok"})
